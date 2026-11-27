@@ -165,7 +165,7 @@ const LoginPage: React.FC = () => {
  * Creates a default permissive auth provider that uses localStorage
  * for persistence and always grants permissions
  */
-let sessionChecked = false;
+let sessionChecked = true;
 
 export const createGenericAuthProvider = (
   config: GenericAuthProviderConfig = {},
@@ -265,7 +265,15 @@ export const createGenericAuthProvider = (
 
       const chosenRoles: string[] = roles?.length ? roles : ['admin'];
       // Only returns in localDevMode where the route is registered
-      const token = await fetchDevToken(chosenRoles);
+      //const token = await fetchDevToken(chosenRoles);
+
+      let token: string | null | undefined;
+      try {
+        token = await fetchDevToken(chosenRoles);
+      } catch {
+        // jwt mode: there is no /dev/token route, so keep the token already in localStorage
+      }
+
       if (token) {
         saveToken(token);
       }
