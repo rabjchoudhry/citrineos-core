@@ -21,7 +21,7 @@ export const Logo: React.FC<LogoProps> = (props: LogoProps) => {
   return (
     <div style={{ position: 'relative', width: '100%', height: '100%' }}>
       <motion.img
-        src={LOGO_URL}
+        src='/logo-collapsed.svg'
         alt="Collapsed Logo"
         initial={{ scale: 0.2, opacity: 0, x: -10, left: 0 }}
         animate={{
