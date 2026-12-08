@@ -59,6 +59,14 @@ const LoginPage: React.FC = () => {
   });
 
   useEffect(() => {
+  const m = window.location.hash.match(/token=([^&]+)/);
+  if (m) {
+    localStorage.setItem('auth_token', decodeURIComponent(m[1]));
+    history.replaceState(null, '', window.location.pathname); // remove the token from the URL right away
+  }
+}, []);
+
+  useEffect(() => {
     if (!role && devRoles.length > 0) {
       setRole(devRoles.includes('admin') ? 'admin' : devRoles[0]);
     }
